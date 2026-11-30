@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Isolated support vertices and total domination in trees}
+\author{}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+
+Let $T$ be a finite tree on more than two vertices. A support vertex is
+a vertex adjacent to a leaf. Let $S$ be the set of support vertices,
+$I$ the set of isolated vertices of the induced subgraph $T[S]$, and
+$C$ the set of all vertices of minimum eccentricity in $T$. The total
+domination number $\gamma_t(T)$ is the minimum size of a set $D$ such
+that every vertex has a neighbor in $D$, including the vertices of $D$.
+
+Conjecture 361 of Ermelinda DeLaVi\~na's
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}
+{\emph{Written on the Wall II}}, announced February 18, 2009,
+asserts that $\gamma_t(T)\ge |I|+|C|$. The public entry was listed
+as open when checked on November 30, 2026.
+
+\begin{theorem}
+The bound $\gamma_t(T)\ge |I|+|C|$ holds.
+Moreover, if $I\ne\varnothing$, then $\gamma_t(T)=|I|+1$
+exactly for the following trees.
+\begin{itemize}
+  \item A star of order at least three.
+  \item A tree with a vertex $x$ with at least two neighbors. Every neighbor
+    of $x$ has a leaf neighbor, and every edge either meets $x$ or
+    joins a neighbor of $x$ to a leaf.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Every total dominating set $D$ contains $S$, because a leaf has only
+one neighbor. If $I$ is empty, $|D|\ge 2\ge |C|$, since a tree has
+one or two centers. Assume $I$ is nonempty. Since $I$ is independent,
+a vertex of $I$ must have a neighbor in $D\setminus I$. Consequently
+$|D|\ge |I|+1$. If $|D|\ge |I|+2$, the desired inequality follows
+from $|C|\le 2$.
+
+Suppose $|D|=|I|+1$ and let $x$ be the sole vertex of $D\setminus I$.
+Every vertex of $I$ is adjacent to $x$, so $T[D]$ is a star.
+Every outside vertex has a neighbor in $D$ by total domination.
+Two distinct neighbors in $D$ would form a cycle with the path between
+them in $T[D]$. If two outside vertices were adjacent, their edge,
+their two attachments to $D$, and the path in $T[D]$ between the
+attachments would form a cycle. This is a triangle if the attachments
+coincide. Thus every outside vertex is a leaf.
+
+The vertex $x$ is adjacent to a vertex in $I$, so it cannot belong to
+$S$. In particular, no outside leaf is attached to $x$.
+If $I=\{u\}$, then all vertices other than $u$ are leaves adjacent to $u$,
+including $x$. The tree is a star with unique center $u$.
+If $|I|\ge 2$, then $x$ is not a leaf, and every vertex of $I$ has a
+leaf neighbor outside $D$. The eccentricity of $x$ is two. For a
+vertex in $I$, a leaf in another branch is at distance three, and
+for a leaf, a leaf in another branch is at distance four. Therefore
+$x$ is the unique center. In both cases $|D|=|I|+|C|$.
+
+Conversely, in a star of order at least three the center is the sole
+support vertex and it and any leaf form a total dominating set. In a
+tree of the second form the neighbors of $x$ are precisely the support
+vertices and form an independent set. The vertex $x$ together with
+all its neighbors forms a total dominating set of size $|I|+1$.
+\end{proof}
+
+\end{document}

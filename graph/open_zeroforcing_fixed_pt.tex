@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Non-join graphs with fixed standard zero forcing propagation time one}
+\author{}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+
+Let $G = (V, E)$ be a finite simple graph. Under the standard zero forcing
+color-change rule, starting from an initial set $B \subseteq V$ of blue
+vertices (with $V \setminus B$ white), in each simultaneous round every
+blue vertex $u$ that has a unique white neighbor $w$ forces $w$ to turn blue.
+A set $B \subseteq V$ is a \emph{zero forcing set} if iterating this
+simultaneous round eventually colors all of $V$ blue; its
+\emph{propagation time} $\operatorname{pt}(G, B)$ is the minimum number of
+rounds required. The zero forcing number $Z(G)$ is the minimum size of a
+zero forcing set. A zero forcing set is \emph{minimal} if no proper subset
+of it is a zero forcing set, and \emph{minimum} if its size equals $Z(G)$.
+The propagation time set $\operatorname{PTS}(G)$ and expanded propagation
+time set $\operatorname{EPTS}(G)$ are the sets of propagation times realized
+by all minimum and all minimal zero forcing sets of $G$, respectively. A graph
+$G$ has \emph{fixed standard propagation time one} if
+$\operatorname{EPTS}(G) = \{1\}$ (equivalently, every minimal zero forcing
+set forces $G$ in a single round, i.e.,
+$\underline{\operatorname{pt}}(G) = \overline{\operatorname{pt}}(G) = 1$).
+
+In \emph{Zero forcing propagation time intervals and graphs with fixed
+propagation time}
+(\href{https://arxiv.org/abs/2511.16335}{arXiv:2511.16335}, November 2025),
+Ferrero, Hall, Hogben, Hunnell, and Small define a \emph{standard fast join}
+(Definition~1.5) to be a graph $G$ of order $n \ge 2$ that is either the
+complete graph $K_n$ or a graph join $G_1 \vee G_2 \vee \dots \vee G_t$
+($t \ge 2$) in which each $G_i$ is either an edgeless graph $n_i K_1$
+($n_i \ge 2$) or a disjoint union of two cliques $K_{n_i} \dot{\cup} K_{m_i}$
+($n_i, m_i \ge 2$). After proving that every standard fast join has fixed
+standard propagation time one (Theorem~1.6) and that the converse holds for
+graph joins (Theorem~5.10), they pose the following conjecture.
+
+\medskip
+\noindent\textbf{Conjecture 1.8 (Ferrero--Hall--Hogben--Hunnell--Small, 2025).}
+\emph{Let $G$ be a connected graph. If $G$ has fixed standard propagation
+time one, then $G$ is a standard fast join.}
+\medskip
+
+We disprove Conjecture~1.8 by constructing a two-parameter infinite family
+of connected bipartite graphs whose complements are connected (so they are
+neither complete nor graph joins at all), yet every proper zero forcing set
+forces the entire graph in a single round.
+
+\section*{The crown-graph blow-up construction}
+
+For an integer $r \ge 3$ and positive integer tuples
+$a = (a_1, \dots, a_r)$ and $b = (b_1, \dots, b_r)$, let
+$G(r; a, b)$ be the independent-set blow-up of the crown graph
+$S_r = K_{r,r} - M$. Concretely, its vertex set is the disjoint union of
+$r$ left fibers $L_1, \dots, L_r$ with $|L_i| = a_i$ and $r$ right fibers
+$R_1, \dots, R_r$ with $|R_j| = b_j$, and two vertices are adjacent if and
+only if one lies in $L_i$ and the other lies in $R_j$ with $i \neq j$.
+When $r = 3$ and $a_i = b_j = 2$ for all $i, j$, the graph $G(3; a, b)$ is
+the $12$-vertex $4$-regular bipartite blow-up $C_6[2K_1]$, isomorphic to the
+circulant graph $\operatorname{Circ}(12; \{1, 5\})$.
+
+\begin{theorem}
+Let $r \ge 3$, and let $a_1, \dots, a_r, b_1, \dots, b_r \ge 2$ be integers.
+Set $G = G(r; a, b)$ and $N = |V(G)| = \sum_{i=1}^r (a_i + b_i)$. Then:
+\begin{enumerate}
+  \item $G$ is connected, $G \not\cong K_N$, and the complement $\overline{G}$
+    is connected. In particular, $G$ is not a graph join and hence not a
+    standard fast join.
+  \item A subset $B \subseteq V(G)$ is a standard zero forcing set of $G$ if
+    and only if $|L_i \setminus B| \le 1$ for every $i$, $|R_j \setminus B| \le 1$
+    for every $j$, at most two left fibers intersect $V(G) \setminus B$, and
+    at most two right fibers intersect $V(G) \setminus B$.
+  \item Every proper zero forcing set $B \subsetneq V(G)$ satisfies
+    $\operatorname{pt}(G, B) = 1$.
+  \item Every minimal zero forcing set of $G$ has size $N - 4$. Consequently,
+    $Z(G) = N - 4$ and
+    $\operatorname{EPTS}(G) = \operatorname{PTS}(G) = \{1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish the four claims in order.
+
+\medskip
+\noindent\emph{1. Connectivity and non-join structure.}
+Pick any base vertex $v_0 \in L_1$. For any $u \in L_i$, since $r \ge 3$
+there exists $k \in \{1, \dots, r\} \setminus \{1, i\}$, and any vertex
+$w \in R_k$ is adjacent to both $u$ and $v_0$. For any $u \in R_j$, either
+$j \neq 1$ (so $u$ is adjacent to $v_0$) or $j = 1$, in which case picking
+$k \neq 1$ and $m \notin \{1, k\}$ yields a path of length three from $u$
+through $L_k$ and $R_m$ to $v_0$. Thus $G$ is connected.
+
+In the complement $\overline{G}$, every two distinct vertices on the same
+side ($\bigcup_i L_i$ or $\bigcup_j R_j$) are adjacent, and every vertex
+$u \in R_j$ is adjacent to every vertex of $L_j$. Hence every vertex in
+$\bigcup_i L_i$ has distance at most $1$ from $v_0$ in $\overline{G}$, and
+every vertex in $R_j$ has distance at most $2$ from $v_0$ in $\overline{G}$.
+Therefore $\overline{G}$ is connected. Since $a_1 \ge 2$, the fiber $L_1$
+contains two distinct non-adjacent vertices, so $G \not\cong K_N$. If $G$
+were a graph join $A \vee (V \setminus A)$ with $A$ and $V \setminus A$
+both nonempty, then no edge of $\overline{G}$ could cross between $A$ and
+$V \setminus A$, contradicting the connectivity of $\overline{G}$. Hence $G$
+is not a standard fast join.
+
+\medskip
+\noindent\emph{2. Necessity of the structural condition.}
+Suppose $B \subseteq V(G)$ is a zero forcing set. First, if two distinct
+vertices $w_1, w_2 \in V(G) \setminus B$ belong to the same fiber $L_i$
+(or the same fiber $R_j$), then $w_1$ and $w_2$ are false twins:
+$N_G(w_1) = N_G(w_2)$. By induction on the round $t \ge 0$, if neither
+$w_1$ nor $w_2$ is blue at round $t$, then any vertex adjacent to $w_1$ is
+also adjacent to $w_2$ and hence has at least two white neighbors, so
+neither $w_1$ nor $w_2$ is forced at round $t + 1$. This contradicts that
+$B$ is a zero forcing set. Thus $|L_i \setminus B| \le 1$ and
+$|R_j \setminus B| \le 1$ for all $i, j$.
+
+Second, suppose three distinct left fibers $L_{i_1}, L_{i_2}, L_{i_3}$
+contain white vertices $w_1, w_2, w_3$, respectively. We show by induction on
+$t \ge 0$ that $w_1, w_2, w_3$ all remain white at round $t$. If all three
+are white at round $t$, then any neighbor $u$ of $w_1$ belongs to some right
+fiber $R_j$ with $j \neq i_1$. Because $i_2 \neq i_3$, at least one index
+$i_s \in \{i_2, i_3\}$ satisfies $j \neq i_s$, so $u$ is adjacent to both
+$w_1$ and $w_s$, preventing $u$ from forcing $w_1$. By symmetry, none of
+$w_1, w_2, w_3$ can be forced at round $t + 1$, contradicting that $B$ is a
+zero forcing set. Thus at most two left fibers meet $V(G) \setminus B$, and
+by symmetry at most two right fibers meet $V(G) \setminus B$.
+
+\medskip
+\noindent\emph{3. Sufficiency and single-round propagation.}
+Conversely, suppose $B$ satisfies the four conditions of (2), and let
+$I_L = \{i : L_i \not\subseteq B\}$ and $I_R = \{j : R_j \not\subseteq B\}$,
+so $|I_L| \le 2$ and $|I_R| \le 2$. Because $a_i, b_j \ge 2$ and each fiber
+has at most one white vertex, every fiber contains at least one blue vertex
+of $B$.
+
+Take any white vertex $w \notin B$. By symmetry, assume $w \in L_i$ with
+$i \in I_L$. If $I_L = \{i\}$, choose any $k \in \{1, \dots, r\} \setminus \{i\}$
+(which exists as $r \ge 3$); otherwise $|I_L| = 2$, so $I_L = \{i, k\}$ for a
+unique $k \neq i$. Pick a blue vertex $u \in R_k \cap B$. Since $k \neq i$,
+$u$ is adjacent to $w$. Every neighbor of $u$ lies in $\bigcup_{i' \neq k} L_{i'}$,
+and by choice of $k$ the only fiber index in $I_L \setminus \{k\}$ is $i$.
+Since $L_i$ contains at most one white vertex, $w$ is the unique white neighbor
+of $u$, so $u$ forces $w$ in round~$1$. As $w \notin B$ was arbitrary, every
+white vertex turns blue in round~$1$. Therefore $B$ is a zero forcing set,
+and whenever $B \subsetneq V(G)$ we have $\operatorname{pt}(G, B) = 1$.
+
+\medskip
+\noindent\emph{4. Minimal forcing sets and propagation time sets.}
+By (2), every zero forcing set $B$ satisfies
+$|V(G) \setminus B| \le 2 + 2 = 4$, hence $|B| \ge N - 4$. Conversely,
+selecting one vertex from each of $L_1, L_2, R_1, R_2$ to be white leaves a
+set $B^*$ of size $N - 4$ that satisfies (2) and is therefore a minimum (and
+in particular minimal) zero forcing set. Moreover, if $B$ is any zero forcing
+set with $|V(G) \setminus B| < 4$, then removing one additional vertex from
+a completely blue fiber on a side with fewer than two white fibers preserves
+(2), so $B$ is not minimal. Hence every minimal zero forcing set of $G$ has
+size $N - 4$ and is proper. Combined with (3), this gives $Z(G) = N - 4$
+and $\operatorname{EPTS}(G) = \operatorname{PTS}(G) = \{1\}$.
+\end{proof}
+
+\begin{corollary}
+Conjecture~1.8 of Ferrero--Hall--Hogben--Hunnell--Small is false.
+Moreover, for every integer $N \ge 12$, setting $r = 3$,
+$a = (N - 10, 2, 2)$, and $b = (2, 2, 2)$ produces a connected $N$-vertex
+graph $G$ with connected complement (not a standard fast join) such that
+$\operatorname{EPTS}(G) = \operatorname{PTS}(G) = \{1\}$ and
+$\operatorname{pt}(G, B) = 1$ for every proper zero forcing set $B$.
+\end{corollary}
+
+\section*{Formal verification}
+
+The entire construction and all theorems above are formally verified in
+Lean~4.33.1 with Mathlib in \texttt{graph/Open\_ZeroForcingFixedPt.lean},
+with zero \texttt{sorry} placeholders and standard axiom dependencies
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) only.
+In the namespace \texttt{OpenZeroForcingFixedPt}, the theorem
+\texttt{disproof\_conjecture\_1\_8} verifies the $12$-vertex
+counterexample $C_6[2K_1]$. The theorem
+\texttt{counterexample\_for\_every\_order\_ge\_12} covers every
+integer order $N \ge 12$.
+
+\end{document}

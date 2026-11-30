@@ -1,0 +1,6 @@
+.tooling/
+.lake/
+__pycache__/
+tmp/
+*.olean
+*.ilean

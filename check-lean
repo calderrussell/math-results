@@ -1,0 +1,16 @@
+#!/bin/sh
+# Recheck one module after building its imports, or build the whole project.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+local_bin="$root/.tooling/lean-4.33.1-darwin_aarch64/bin"
+if [ -x "$local_bin/lake" ]; then
+  PATH="$local_bin:$PATH"
+  export PATH
+fi
+if [ "$#" -eq 0 ]; then
+  cd "$root"
+  exec lake build
+fi
+case "$1" in /*) src=$1 ;; *) src="$PWD/$1" ;; esac
+cd "$root"
+exec lake env lean "$src"

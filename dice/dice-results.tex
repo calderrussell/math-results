@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\title{Winning replies with five dice and a thirteen-face realization of the Paley tournament}
+\author{}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\noindent Michael Purcell described two directions for nonstandard dice in Section 6
+of his 2023 paper \cite{purcell}. One asks what happens when players select
+pairs from five dice and compare their aggregate rolls. The other asks how few faces
+suffice to realize the Paley tournament on 67 vertices. We give sharp face counts
+for a specified winning condition in the first game and a thirteen-face construction
+for the second. Every roll is independent and uniform on its die's faces.
+\section{Disjoint pairs}
+The first player chooses any two of five dice. The responder chooses two of the
+remaining three. For a fixed aggregation rule the responder seeks a probability
+strictly greater than $1/2$ of exceeding the opening pair's score. A tied
+outcome contributes zero wins. Face labels are integers and every die has the same
+positive number $d$ of faces. For the mean, the numerical values of the labels
+matter. We allow gaps between successive labels.
+\begin{theorem}
+The least possible $d$ is three for the arithmetic mean, four for the maximum,
+and four for the minimum.
+\end{theorem}
+\begin{proof}
+The following three pools attain the stated bounds.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule Die & Mean & Maximum & Minimum\\\midrule
+A & 7, 79, 93 & 8, 10, 12, 18 & 1, 14, 17, 20 \\
+B & 22, 48, 92 & 5, 9, 11, 19 & 4, 7, 8, 18 \\
+C & 13, 80, 86 & 6, 7, 15, 17 & 2, 12, 13, 15 \\
+D & 6, 83, 94 & 4, 13, 14, 16 & 5, 9, 10, 11 \\
+E & 49, 59, 85 & 1, 2, 3, 20 & 3, 6, 16, 19 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For each opening the next table gives a disjoint reply and its number of strictly
+winning outcomes. The denominators are $3^4=81$, $4^4=256$, and $256$,
+respectively. The entries can be obtained by listing the $d^2$ scores of each
+pair and counting the strict comparisons between lists. For the mean one may
+compare sums.
+\begin{center}
+\begin{tabular}{lrrr}\toprule Opening & Mean & Maximum & Minimum\\\midrule
+AB & DE (47) & DE (145) & CD (154) \\
+AC & BD (42) & BD (133) & BE (130) \\
+AD & BC (41) & BC (133) & CE (145) \\
+AE & CD (42) & BD (138) & BD (139) \\
+BC & DE (48) & AE (136) & AD (138) \\
+BD & AE (45) & CE (133) & AC (144) \\
+BE & AD (43) & AD (135) & CD (147) \\
+CD & AB (41) & AE (130) & AE (129) \\
+CE & AD (44) & AB (138) & BD (139) \\
+DE & AC (41) & BC (129) & AC (144) \\
+\bottomrule\end{tabular}
+\end{center}
+For the maximum rule, choose the two dice with largest individual maxima.
+If either opening die shows a face attaining its maximum, its score is
+at least every possible response. The responder's probability of winning is
+therefore at most $((d-1)/d)^2$. For the minimum rule, choose the two dice
+with largest individual minima. If either responding die attains its minimum,
+the response cannot exceed the opening score. This gives the same bound.
+It is at most $4/9$ for $d\le3$.
+
+For the mean rule with two-sided dice, open with the two largest die means.
+For any disjoint response let $Z$ be its sum minus the opening sum.
+Simultaneously interchanging the two faces of each die sends $Z$ to
+$2\mathbb E Z-Z$. Since $\mathbb E Z\le0$, this involution sends a strict
+win to a strict loss. Hence $\PP(Z>0)\le1/2$. One-sided dice are covered by
+duplicating their labels on two faces.
+\end{proof}
+
+\section{A five-player pairwise game}
+Let $P_{67}$ have vertex set $\mathbb Z/67\mathbb Z$, with arc $i\to j$
+when $i-j$ is a nonzero square. In the five-player game the last player
+must beat each of four previous choices with pairwise probability greater
+than $1/2$. The Paley tournament $P_{67}$ has the required common-dominator
+property \cite{bozoki}. Purcell reports that three and four faces are
+insufficient to realize this tournament and asks about fixed larger face counts
+\cite{purcell}. Bednay and Boz\'oki give a general construction with 67 faces
+for rotationally symmetric tournaments of this order \cite{bednay}.
+\begin{theorem}
+There are 67 fair thirteen-sided dice with distinct labels $1$ through $871$
+whose strict pairwise win relation is exactly $P_{67}$.
+\end{theorem}
+\begin{proof}
+Read the three permutations in the appendix in order of increasing rank.
+Multiply every entry of the first permutation modulo 67 by each of the eleven
+solutions to $a^{11}=1$ in $\mathbb Z/67\mathbb Z$, taken in increasing
+order. Append the two remaining permutations to give thirteen rows. In row $r$, indexed from zero, give die $v$ the face
+$1+67r+\operatorname{rank}_r(v)$, with ranks starting at zero.
+Each row is a permutation, so all face labels are distinct.
+
+For distinct dice $i,j$, exactly $\binom{13}{2}=78$ comparisons with unequal
+row indices favor $i$. The other wins are those rows in which $i$ has larger
+rank. Counting these rows on the 2,211 ordered pairs with $i-j$ a nonzero square
+gives the following full distribution.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Favorable rows & 7 & 8 & 9 & 10 \\
+Number of arcs & 1790 & 368 & 52 & 1 \\\bottomrule
+\end{tabular}
+\end{center}
+Thus each prescribed arc wins at least $85$ of $169$ outcomes.
+For each unordered pair exactly one difference is a nonzero square,
+and the reverse counts are complementary.
+\end{proof}
+All claims in this theorem---uniform size thirteen, distinctness of all $871$ face
+labels, and the exact realization of $P_{67}$ across all $4{,}422$ ordered pairs---are
+formally verified in the Lean~4 kernel (\texttt{PaleyDice.lean}) using only the
+standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}),
+via the row-stratification reduction above.
+This gives an upper bound of thirteen on the minimum number of faces.
+The exact minimum remains undetermined here.
+\begin{thebibliography}{9}
+\bibitem{purcell} M. Purcell, Using a SAT Solver to Find Interesting Sets of
+Nonstandard Dice, \emph{Amer. Math. Monthly} 130 (2023), 421--436.
+\href{https://doi.org/10.1080/00029890.2023.2178218}{doi:10.1080/00029890.2023.2178218}.
+\bibitem{bozoki} S. Boz\'oki, Nontransitive Dice Sets Realizing the Paley Tournaments
+for Solving Sch\"utte's Tournament Problem,
+\emph{Miskolc Math. Notes} 15 (2014), 39--50.
+\href{https://real.mtak.hu/62873/1/Bozoki-MiskolcMathNotes-2014.pdf}{Author's paper}.
+\bibitem{bednay} D. Bednay and S. Boz\'oki, Constructions for Nontransitive Dice Sets.
+\href{https://eprints.sztaki.hu/7623/1/Bednay_15_2507773_ny.pdf}{Author's paper}.
+\end{thebibliography}
+\section*{Appendix. Three generating permutations}
+Within each block, continue reading from left to right on successive lines.
+\small
+\begin{verbatim}
+Permutation 1
+61  4 10 19 24  8 14 34 33 20  6 29 43 53 35 22 50
+ 2 30 31 66 55 45  3 59 39 32 11 12 27 28 51  0 21
+ 1 48 25 40 65 49 41 62 60 57 23 18 37 58 17  9 38
+ 7 54 46 47 16 63  5 56 26 15 64 44 13 36 42 52
+
+Permutation 2
+66 58 55 64 53 52 47 62 46 65 50 45 43 42 35 59 31
+57 54 41 39 30 27 26 40 32 61 33 25 29 24 60 21 22
+19 56 15 14 20 37 13 12 49 48 11 44 17 38 36 18 10
+ 9  8  7 28 34 23 63 51 16  6  5  3  4  2  1  0
+
+Permutation 3
+ 0  4  5  1 34  7  2  3 63 36  6 28 23 16 51  8  9
+38 18 10 11 44 17 12 49 48 20 37 56 13 60 14 15 21
+22 32 19 29 24 33 25 61 26 40 41 39 35 30 59 27 31
+57 54 45 42 46 50 43 65 52 58 53 47 62 66 55 64
+
+\end{verbatim}
+\end{document}

@@ -1,0 +1,33 @@
+name = "OpenProblemResearch"
+version = "0.1.0"
+defaultTargets = ["TreeResults", "OpenGraphResults", "DiceResults", "PaleyCertificate", "PackingResults"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "TreeResults"
+srcDir = "graph"
+roots = ["Conjecture361", "Conjecture361Core", "Conjecture365", "TreeCenter", "RootedDomination", "TreeCentroid", "Conjecture376", "Conjecture379", "DegreeDiversity"]
+
+[[lean_lib]]
+name = "OpenGraphResults"
+srcDir = "graph"
+roots = ["Open_ZeroForcingFixedPt"]
+
+[[lean_lib]]
+name = "DiceResults"
+srcDir = "dice"
+roots = ["PairGames", "PairLower"]
+
+[[lean_lib]]
+name = "PaleyCertificate"
+srcDir = "dice"
+roots = ["PaleyDice"]
+
+[[lean_lib]]
+name = "PackingResults"
+srcDir = "probability"
+roots = ["PetersenGadget", "PackingAssembly", "PetersenExpansion", "PackingMarks", "PackingPortGraph", "PackingOrientation", "PackingSimpleGraph"]

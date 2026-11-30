@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Degree-two edges and total domination in trees}
+\author{}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+
+Let $T$ be a finite tree on more than two vertices. A support vertex
+is adjacent to a leaf. Write $I$ for the isolated vertices of the
+subgraph induced by all support vertices, and $D_2$ for the set of
+vertices of degree two. Write $\gamma_t(T)$ for the minimum size of
+a set $D$ such that every vertex has a neighbor in $D$.
+
+\begin{theorem}
+\[
+  \gamma_t(T)\ge |I|+\frac{|E(T[D_2])|}{3}.
+\]
+\end{theorem}
+
+This is Conjecture 365 of Ermelinda DeLaVi\~na's
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}
+{\emph{Written on the Wall II}}, announced February 18, 2009.
+The public entry was listed as open when checked on November 30, 2026.
+
+\begin{proof}
+Let $D$ be a total dominating set. Each support vertex is forced
+into $D$ by one of its leaf neighbors, so $I\subseteq D$. Assume
+$T[D_2]$ has an edge, since otherwise $|D|\ge |I|$ suffices. The
+set $I$ is independent, so one endpoint of a degree-two edge
+lies outside $I$. Root $T$ at such an endpoint $r$, a vertex of
+degree two.
+
+If a vertex of $I$ has degree two, one of its two neighbors is a
+leaf. Such a vertex cannot be the root, and its parent cannot be
+a leaf because the root has degree two and every nonroot vertex
+with a child has degree at least two. Thus its sole child is a leaf.
+
+Orient each edge of $T[D_2]$ from parent $u$ to child $v$. Charge
+the edge to a vertex of $D\setminus I$ as follows.
+\begin{enumerate}
+  \item If $v\in D\setminus I$, charge $v$.
+  \item Otherwise, if $u\in D\setminus I$, charge $u$.
+  \item Otherwise $u\notin D$, since $u$ cannot be in $I$ and have
+    the nonleaf child $v$. Total domination of $v$ forces its only
+    child $w$ into $D$. If $w\notin I$, charge $w$. If $w\in I$,
+    independence implies $v\notin I$, and the first case was
+    excluded, so $v\notin D$. Total domination of $w$ gives a
+    child $t$ of $w$ in $D$, and $t\notin I$ by independence.
+    Charge $t$.
+\end{enumerate}
+
+For a fixed vertex $z\in D\setminus I$, the possible child endpoints
+$v$ of edges charged to $z$ are $z$ itself, a child of $z$, the parent
+of $z$, or the grandparent of $z$, respectively. The root can receive
+charges only from its two children. For a nonroot $z$, the charge
+from a child requires $z\in D_2$, so there is at most one such
+child. Each of the remaining three possibilities also gives at most
+one charge. Moreover, when an edge with grandparent $v$ is charged to
+$z$, the parent of $z$ belongs to $I$. If that parent has degree two,
+its sole child $z$ is a leaf. Therefore $z$ and its parent cannot both
+have degree two, excluding a charge from the edge with child
+endpoint $v=z$. The grandparent and the self charges are mutually
+exclusive. Thus each vertex receives at most three charges.
+
+It follows that $|E(T[D_2])|\le 3|D\setminus I|=3(|D|-|I|)$.
+Taking $D$ of minimum size proves the theorem.
+\end{proof}
+
+The proof is completely formalized and machine-checked in Lean~4 in
+\texttt{graph/Conjecture365.lean} (theorems
+\texttt{Graffiti365.totalDominatingSet\_bound\_365} and
+\texttt{Graffiti365.conjecture365}), relying only on the standard
+axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.
+
+\end{document}

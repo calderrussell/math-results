@@ -1,0 +1,62 @@
+# Graph theory and probability research handoff
+
+**Research checkpoint, November 30, 2026.** The workspace contains Lean proofs of five numbered tree conjectures (361, 365, 376, 377 and 379) and a Lean-checked disproof of the standard zero-forcing Conjecture 1.8. It also contains the exact optima for three dice-game variants, a 13-face upper bound for realizing the 67-vertex Paley tournament, and an infinite special case of the packing-coloring conjecture. See the [result index](README.md) for the scope and status of each claim.
+
+## Tree conjectures
+
+Ermelinda DeLaViña’s catalogue is the source for the numbered statements. Here a total dominating set contains a neighbor of every vertex, including its own members. Its minimum size is denoted by γₜ. The center minimizes maximum distance. The centroid minimizes the sum of distances. [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) · [Source and priority checks](graph/sources.md)
+
+| Entry | Result and verification | Files |
+| --- | --- | --- |
+| 361 | For every tree with more than two vertices, γₜ is at least the number of isolated support vertices plus the number of center vertices. A support is adjacent to a leaf, and isolation is measured among the supports. Lean checks the exact inequality. The paper also characterizes the case with a nonempty isolated-support set and γₜ exactly one above its size. | [Lean](graph/Conjecture361.lean) · [LaTeX](graph/conjecture361.tex) · [PDF](output/pdf/conjecture361.pdf) |
+| 376 | For the same tree orders, γₜ is at least the number of isolated maximum-degree vertices plus the number of centroid vertices. Lean checks the exact inequality, including the link between the centroid and the distance sum. | [Lean](graph/Conjecture376.lean) · [LaTeX](graph/conjectures376-377.tex) · [PDF](output/pdf/conjectures376-377.pdf) |
+| 377 | Replacing the centroid count in 376 with the upper median degree gives another valid bound. Lean checks our alternate proof. Ari Gilchrist’s project had already reported a proof on November 27. | [Lean](graph/Conjecture376.lean) · [Prior proof](https://github.com/Ari-Gilchrist/wowii-conjecture-377/blob/e5c3bd0f5e692a6fbfecc46c9a52b1904c36c99e/README.md) |
+| 365 | Let I be the isolated supports and e the number of edges joining two degree-two vertices. Lean checks the exact inequality `3|I| + e ≤ 3γₜ` for all trees of order > 2 (standard axioms only). Earlier-work lead unverified. The quoted stronger inequality fails as written. See the [source notes](graph/sources.md#earlier-work-leads). | [Lean](graph/Conjecture365.lean) · [LaTeX](graph/conjecture365.tex) · [PDF](output/pdf/conjecture365.pdf) |
+| 379 | Let c be the number of components induced by the maximum-degree vertices and q the number of distinct degrees. Lean checks the exact inequality `3c + q ≤ 3γₜ` for all finite trees on ≥ 2 vertices (`conjecture379`, `conjecture379_gt_two`, standard axioms only). Earlier-work lead unverified. See the [source notes](graph/sources.md#earlier-work-leads). | [Lean](graph/Conjecture379.lean) · [Degree diversity](graph/DegreeDiversity.lean) · [LaTeX](graph/conjecture379.tex) · [PDF](output/pdf/conjecture379.pdf) · [Original research paper](https://math1um.github.io/Research/r05.pdf) |
+
+For 361, every support must be selected. If the isolated supports and just one extra vertex dominate the tree, they form a star and every other vertex is a leaf. The resulting tree has a unique center. For 376, rooting the tree gives an injection from branches at omitted maximum-degree vertices into selected vertices outside an independent set. In the equality case one vertex has strictly fewer than half the tree’s vertices on each neighboring side, which identifies the unique centroid. The reusable formal proofs cover both the charging argument and the two distinct tree-center bounds. [Rooted injection](graph/RootedDomination.lean) · [Center theorem](graph/TreeCenter.lean) · [Centroid theorem](graph/TreeCentroid.lean)
+
+The separate tree program checked 361, 365, 376 and 377 on 141,081 isomorphism classes of **rooted** trees of orders 3 through 15. It checked its dynamic program for total domination against exhaustive subset enumeration through order 9. These are finite experiments. The five tree statements have separate deductive proofs. [Tree audit](graph/search_trees.py)
+
+## Standard zero forcing with fixed propagation time one
+
+Conjecture 1.8 of Ferrero, Hall, Hogben, Hunnell, and Small (*Zero forcing propagation time intervals and graphs with fixed propagation time*, [arXiv:2511.16335](https://arxiv.org/abs/2511.16335), Nov 2025; *Australasian J. Combin.*, 2026) conjectured that every connected graph with fixed standard zero forcing propagation time 1 is a *standard fast join* (either complete or a join of $t \ge 2$ prescribed components).
+
+We **disprove Conjecture 1.8** with a two-parameter infinite family of connected non-join counterexamples: for every $r \ge 3$ and every $a_1, \dots, a_r, b_1, \dots, b_r \ge 2$, the independent-set blow-up $G = S_r[a_1 K_1, \dots, a_r K_1;\, b_1 K_1, \dots, b_r K_1]$ of the crown graph $S_r = K_{r,r} - M$ (smallest member: the 12-vertex 4-regular bipartite circulant $C_6[2K_1] \cong \operatorname{Circ}(12;\{1,5\})$) is connected with **connected complement** (hence neither complete nor a graph join, so not a standard fast join), yet satisfies $Z(G) = |V(G)| - 4$, $\operatorname{EPTS}(G) = \operatorname{PTS}(G) = \{1\}$, and $\operatorname{pt}(G, B) = 1$ for **every** proper zero forcing set $B$. Varying $a_1 = N - 10$ ($r = 3$, other fibers $2$) yields counterexamples of every integer order $N \ge 12$. The November 30 searches found no earlier disproof. The attribution record remains provisional. Lean 4 checks the full construction, non-join proof, exact ZFS characterization, `EPTS = PTS = {1}`, and both `disproof_conjecture_1_8` and `counterexample_for_every_order_ge_12` using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`). [Lean](graph/Open_ZeroForcingFixedPt.lean) · [LaTeX](graph/open_zeroforcing_fixed_pt.tex) · [PDF](output/pdf/open_zeroforcing_fixed_pt.pdf)
+
+## Dice and probability
+
+Michael Purcell poses a disjoint-pair dice game as a research direction and asks about economical realizations of the Paley tournament in Section 6. We used two explicit game rules. [Purcell, American Mathematical Monthly](https://doi.org/10.1080/00029890.2023.2178218) · [LaTeX manuscript](dice/dice-results.tex) · [PDF](output/pdf/dice-results.pdf)
+
+**Disjoint pairs.** The opener takes any two of five dice. The responder takes two of the remaining three and seeks a strict win with probability greater than one half. Rolls are independent, faces are equiprobable, all dice have the same number of faces, and a tie counts as zero wins. With integer face labels, the minimum numbers of faces are **3 for the mean, 4 for the maximum and 4 for the minimum**. The mean example uses gaps between labels. Lean checks every opening and the lower bounds for arbitrary natural-number labels. Translating the finite label set preserves all three comparisons and gives the same lower bounds for integers. Each opening and a winning response appear in the paper. [Exact witnesses](dice/PairGames.lean) · [Optimality theorems](dice/PairLower.lean)
+
+**Paley tournament.** We constructed 67 dice with 13 faces each, using every integer from 1 to 871 once. Die i beats die j precisely when i − j is a nonzero square modulo 67. The winning die takes 85, 86, 87 or 88 of 169 possible outcomes. An independent exact replay checked all 2,211 pairs and all 766,480 choices of four opponents. Every four-die opening has a common beater. This gives a 13-face upper bound. The minimum face count remains undetermined. The manuscript gives the three permutations needed to reconstruct the pool. [Certificate and formal statement](dice/PaleyDice.lean) · [Independent replay](dice/verify_paley.py)
+
+The 13-face Lean replay (`PaleyCertificate`, `dice/PaleyDice.lean`) now verifies cleanly in the Lean 4 kernel in ~5 seconds using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) via a proved row-stratification reduction, and is included in `defaultTargets`. The exhaustive Python verification of the same published dice also passes independently.
+
+The search first found a 15-face construction by combining rankings related by multiplication modulo 67. A local search then found eleven rankings with three symmetry classes of deficient comparisons. A satisfiability solver supplied two further rankings. The final certificate can be checked directly without rerunning the search or trusting the solver. The explored smaller-face profiles establish no impossibility result.
+
+## Packing coloring
+
+The general Gastineau–Togni question asks whether every connected subcubic graph other than the Petersen graph has a (1,1,2,3)-packing coloring. Vertices of the same color must have distance greater than the corresponding number. We proved a special case for every finite simple cubic graph used as a skeleton. Replace each vertex by a Petersen graph with one vertex removed, connect the fragments at their three degree-two ports, and allow every assignment of edges to ports. Every resulting expansion has the required coloring. Lean checks the result using mathlib graph distance. The general conjecture remains open in the cited literature. [Original question](https://arxiv.org/abs/1403.7495) · [2026 status](https://arxiv.org/abs/2608.02566) · [Lean theorem](probability/PackingSimpleGraph.lean) · [LaTeX](probability/petersen-expansion.tex) · [PDF](output/pdf/petersen-expansion.pdf)
+
+Six finite colorings of the fragment, together with swapping the two distance-one colors, cover all required port patterns. Two applications of Hall’s theorem orient the skeleton without sources or sinks. A further matching prevents conflicts involving the distance-three color. The exploratory solver also found the 48 colorings of a Petersen graph with one edge removed and checked the 1,023 nonempty triangle expansions and rings of 2 through 13 edge-deleted fragments described in the packing notes. [Methods, modules and replay commands](probability/README.md)
+
+## Sources, supervision and replay
+
+Google DeepMind’s repository supplies Lean statements and a versioned toolchain. The Erdős Problems repository supplies community-maintained problem metadata. We used the original problem pages and papers to establish the precise targets. An early equality classification for Gupta’s annihilation-and-residue bound already appeared in a November revision and was dropped. The earlier proof of 377 was also found by checking beyond the catalogue’s status labels. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) · [Erdős Problems database](https://github.com/teorth/erdosproblems) · [Gupta’s revision history](https://arxiv.org/abs/2606.29553)
+
+Two Sol 6.2 research workers ran alongside the coordinating agent and a Sol 6.2 oversight worker. Oversight checked concrete constructions, reviewed proof steps independently, caught prior work, and provided missing formal lemmas. One research worker ended on a model usage limit during the formalization of 379. Its checked partial work was preserved. The oversight policy calls for a concrete bounded test before interrupting a stalled worker. [Oversight policy and log](oversight/README.md)
+
+The project pins Lean 4.33.1 and mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. A standard Lean installation can run the following from the workspace root. The existing macOS workspace also contains an ignored local copy of the compiler and dependency cache. [Toolchain](lean-toolchain) · [Lake project](lakefile.toml) · [Dependency lock](lake-manifest.json)
+
+```sh
+lake exe cache get
+lake build
+python3 dice/verify_paley.py
+python3 graph/search_trees.py 15
+python3 probability/verify_gadget.py
+python3 probability/packing.py
+```
+
+The default build (`lake build`) passes with all completed theorem modules included in `defaultTargets` (`TreeResults`, `OpenGraphResults`, `DiceResults`, `PaleyCertificate`, `PackingResults`), including `Conjecture365`, `Conjecture379`, and `PaleyDice`. All theorem modules include `#print axioms` checks reporting only Lean’s standard `propext`, `Classical.choice`, and `Quot.sound`. LaTeX files can be rebuilt with `tectonic --outdir output/pdf <source.tex>`.

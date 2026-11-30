@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Distinct degrees and total domination in trees}
+\author{}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+
+For a tree $T$ on at least two vertices, let $M$ be the set of
+vertices of maximum degree, $c_\Delta$ the number of components
+of $T[M]$, and $dd(T)$ the number of distinct degrees in $T$.
+A total dominating set $D$ meets the neighborhood of every vertex.
+The minimum size of such a set is $\gamma_t(T)$.
+DeLaVi\~na, Larson, Pepper and Waller stated the following bound as
+Conjecture~1 in their \href{https://math1um.github.io/Research/r05.pdf}
+{paper on total domination in trees}. It is Conjecture~379 in
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}
+{\emph{Written on the Wall II}}.
+
+\begin{lemma}
+Let $A$ be an independent set of vertices of degree $\Delta$ in a
+tree of maximum degree $\Delta\ge2$. Every total dominating set $D$
+satisfies
+\[
+  |D| \ge |A|+1+(\Delta-2)|A\setminus D|.
+\]
+\end{lemma}
+
+\begin{proof}
+The induced subgraph $T[D]$ contains an edge, so some $z$ lies in
+$D\setminus A$. Root $T$ at $z$. For each $a\in A\setminus D$ and
+each child $b$ of $a$, choose a neighbor $c\in D$ of $b$. This $c$
+is a child of $b$, because $a\notin D$.
+
+Assign a vertex of $D\setminus A$ to $(a,b)$ as follows. If $c\notin A$,
+assign $c$. If $c\in A$ and $b\in D$, assign $b$. In the remaining case,
+$c\in A\cap D$ and $b\notin D$. Choose a child $d\in D$ of $c$ and assign
+$d$. Independence of $A$ ensures that $b$ and $d$ are outside $A$ in
+the cases in which they are assigned.
+
+Different children of the same $a$ give assignments in disjoint
+subtrees. If the assigned vertex had two distinct sources in
+$A\setminus D$, they would lie on its ancestor path at distances in
+$\{1,2,3\}$. Independence forces those distances to be one and three.
+But in a distance-three assignment the immediate ancestor is
+$c\in A\cap D$, so it cannot be a source. The root $z$ is unused.
+Since each source has $\Delta-1$ children,
+$|D\setminus A|\ge 1+(\Delta-1)|A\setminus D|$.
+Adding $|A\cap D|$ proves the claim.
+\end{proof}
+
+\begin{theorem}
+Every tree $T$ on at least two vertices satisfies
+\[
+  \gamma_t(T)\ge c_\Delta+\frac{dd(T)}3.
+\]
+\end{theorem}
+
+\begin{proof}
+For $K_2$ the two sides are $2$ and $1+1/3$. For any larger tree,
+$\Delta\ge2$ and $dd(T)\le\Delta$. Let $D$ be a minimum total dominating
+set. Choose one representative from each component of $T[M]$. The
+resulting set $A$ of representatives is independent and has size $c_\Delta$.
+
+If $A\setminus D$ is nonempty, the lemma gives
+$|D|-|A|\ge 1+(\Delta-2)|A\setminus D|\ge \Delta-1\ge \Delta/3\ge dd(T)/3$.
+Now assume that $A\subseteq D$ and
+write $t=|D|-|A|$ and $O=V(T)\setminus D$. Every vertex of $O$ has a
+neighbor in $D$, so at least $|O|$ edges cross from $O$ to $D$.
+Every vertex of $A$ has a neighbor in $D\setminus A$. The chosen
+edges are distinct because $A$ is independent. Thus $T[D]$ has at
+least $|A|$ edges, and
+\[
+  \sum_{v\in D}\deg(v)\ge |O|+2|A|.
+\]
+By the degree sum formula for a tree,
+\[
+  \sum_{v\in O}(\deg(v)-1)\le 2t-2.
+\]
+All vertices of $A$ have the same degree, so at most $t+1$ distinct
+degrees occur in $D$. Each distinct degree greater than one occurring
+in $O$ contributes at least one to the last sum, using a different
+vertex for each such degree. Including degree one, at most $2t-1$
+distinct degrees occur in $O$. Consequently
+$dd(T)\le (t+1)+(2t-1)=3t$, as required.
+\end{proof}
+
+The Lean proof includes the component representatives, rooted-tree bound,
+degree estimates, and final theorem for all finite trees on at least two
+vertices. The final theorem is \texttt{conjecture379} in the namespace
+\texttt{Graffiti379}, with \texttt{conjecture379\_gt\_two} for trees on
+more than two vertices. Both rely only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\end{document}

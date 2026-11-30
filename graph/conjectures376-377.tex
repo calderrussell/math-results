@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Maximum-degree vertices and total domination in trees}
+\author{}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+
+Let $T$ be a tree on $n>2$ vertices, let $M$ be its set of maximum-degree
+vertices, and let $A$ be the set of isolates of $T[M]$. Write $Q$ for
+the set of vertices minimizing the sum of their distances to all
+vertices of $T$. If the degrees are $d_1\le\cdots\le d_n$, let
+$m^+=d_{\lfloor n/2\rfloor+1}$ be the upper median degree.
+Conjectures 376 and 377 of Ermelinda DeLaVi\~na's
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}
+{\emph{Written on the Wall II}} assert, respectively, that
+$\gamma_t(T)\ge |A|+|Q|$ and $\gamma_t(T)\ge |A|+m^+$.
+Both entries are dated February 18, 2009 and were listed as open when
+checked on November 30, 2026. However, a
+\href{https://aiproofwatch.com/updates/a-degree-median-bound-for-total-domination-in-trees-929070c7}
+{separate proof of Conjecture 377} was reported November 27, 2026,
+by Ari Gilchrist's project. The argument here gives an independent
+proof of that bound alongside the proof of Conjecture 376.
+
+\begin{lemma}
+Let $T$ be a tree of maximum degree $\Delta$, let $A$ be any independent
+set of vertices of degree $\Delta$, and let $D$ be a total dominating set.
+Then
+\[
+ |D|\ge |A|+(\Delta-2)|A\setminus D|+1.
+\]
+\end{lemma}
+\begin{proof}
+Every vertex has a neighbor in $D$, so $T[D]$ contains an edge.
+Since $A$ is independent, $D\setminus A$ contains a vertex $z$.
+Root $T$ at $z$. Each $a\in A\setminus D$ has $\Delta-1$ children.
+For every such child $b$, choose a neighbor $c\in D$ of $b$.
+The parent of $b$ is $a\notin D$, so $c$ is a child of $b$.
+
+Assign a vertex of $D\setminus A$ to the pair $(a,b)$ as follows.
+If $c\notin A$, use $c$. If $c\in A$ and $b\in D$, use $b$,
+which is outside $A$ by independence. Otherwise $c\in A\cap D$
+and $b\notin D$. A neighbor of $c$ in $D$ must then be a child $d$
+of $c$, and $d\notin A$ by independence. Use $d$.
+
+Every assigned vertex is a descendant of $a$ at distance one, two,
+or three. Different children of the same $a$ give disjoint subtrees.
+If an assigned vertex had two distinct sources $a,a'$, both would
+lie on its ancestor path. Independence of $A$ forces their distances
+from the assigned vertex to be one and three. But for an assignment
+at distance three the ancestor at distance one from the assigned
+vertex is $c\in A\cap D$, while both sources belong to $A\setminus D$.
+Thus the assignments are all distinct. The root $z$ has no ancestor
+and is unused. Consequently
+\[
+ |D\setminus A|\ge (\Delta-1)|A\setminus D|+1.
+\]
+Adding $|D\cap A|$ gives the claim.
+\end{proof}
+
+\begin{theorem}
+Conjectures 376 and 377 hold.
+\end{theorem}
+\begin{proof}
+Write $F(v)=\sum_{w\in V(T)}d_T(v,w)$. For an edge $uv$, let $s$ be
+the size of the component on the $v$-side after removing $uv$.
+Moving from $u$ to $v$ decreases distances by one to these $s$
+vertices and increases distances by one to the remaining vertices.
+Therefore $F(v)-F(u)=n-2s$. Along a path away from $u$, those
+component sizes strictly decrease. It follows that $u$ minimizes
+$F$ exactly when every component of $T-u$ has size at most $n/2$.
+Any two minimizers are adjacent, since if a first step away from
+a minimizer ties its value, a second step strictly increases it.
+There are at most two minimizers because a tree has no triangle.
+A vertex with every component strictly smaller than $n/2$ is the
+unique minimizer.
+
+The upper median degree is at most two. Indeed, the degree sum gives
+$L=2+\sum_{d(v)\ge3}(d(v)-2)$, where $L$ is the number of leaves.
+If $k$ vertices have degree at least three, then $L\ge k+2$ and
+$n\ge L+k\ge 2k+2$. Hence $m^+\le 2$.
+
+When $A$ is empty, the claims follow from $\gamma_t(T)\ge 2$.
+When $\Delta=2$, the tree is a path. Its degree-two vertices induce
+a path, so the only case with $A$ nonempty is $P_3$. It has
+$\gamma_t=2$, $|A|=|Q|=1$, and $m^+=1$.
+
+Assume now that $\Delta\ge3$ and $A\ne\varnothing$. The set $A$
+is independent, so the lemma applies to a minimum total dominating
+set $D$. If $|D|\ge |A|+2$, the two general bounds just proved
+suffice. The lemma leaves only $|D|=|A|+1$, and then $A\subseteq D$.
+Let $x$ be the sole member of $D\setminus A$. Every member of $A$
+has $x$ as its neighbor in $D$, so $T[D]$ is a star. Every vertex
+outside $D$ has a neighbor in $D$. Two such neighbors would form
+a cycle through $T[D]$. An edge joining two outside vertices would
+also form a cycle through their attachments to $T[D]$, including
+when the attachments coincide. Thus every outside vertex is a leaf
+attached to $D$. Moreover $\deg(x)<\Delta$, because $x$ is adjacent
+to a vertex isolated in $T[M]$.
+
+Put $a=|A|$. If $a\ge2$, every member of $A$ has $\Delta-1$ leaves
+attached to it, so there are at least $2a>a+1$ leaves and at most
+$a+1$ nonleaves. Thus $m^+=1$. The components of $T-x$ have size
+$\Delta$ or one, and $n\ge 1+a\Delta>2\Delta$. Thus $Q=\{x\}$.
+
+If $a=1$, write $A=\{u\}$. There are $\Delta-1$ outside leaves at
+$u$ and $r$ outside leaves at $x$, where $0\le r\le\Delta-2$
+because $\deg(x)=r+1<\Delta$. If $r=0$, $T$ is a star.
+If $r\ge1$, there are at least three leaves and just two nonleaves.
+In either case $m^+=1$. The component of $T-u$ containing $x$ has
+size $r+1$, and
+$2(r+1)<\Delta+r+1=n$. The other components have size one,
+so $Q=\{u\}$. In both cases $|D|=|A|+m^+=|A|+|Q|$.
+\end{proof}
+
+\end{document}
