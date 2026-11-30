@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Proposed Upper Bound on the Odd Chromatic Number of $k$-Trees}
+\author{}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A proper coloring of a graph $G$ is an \emph{odd coloring} if every non-isolated vertex has a color appearing an odd number of times in its open neighborhood. Kashima and Ozeki (\emph{Discrete Appl.\ Math.}\ 390, 2026; \texttt{arXiv:2504.20573}) proved that every $k$-tree has odd chromatic number $\chi_o(G) \le k + 2\lfloor \log_2 k\rfloor + 3$ and conjectured that $\chi_o(G) \le k + 2$. This draft investigates whether for every integer $k \ge 3$, every $k$-tree satisfies
+\[
+\chi_o(G) \le k + \lceil \log_2 k \rceil + 2,
+\]
+which would improve both the treewidth bound $2k + 1$ and the Kashima--Ozeki bound for every $k \ge 4$. The graph-level argument has an unresolved adjacency step. Supporting combinatorial and arithmetic lemmas are machine-checked in Lean~4 (\texttt{graph/Open\_KTreeOddColoring.lean}).
+\end{abstract}
+
+\section{Main result}
+
+A graph $G$ is a \emph{$k$-tree} if it has an \emph{addition ordering} $v_1,\dots,v_n$ ($n \ge k+1$) such that $\{v_1,\dots,v_{k+1}\}$ is a clique and for every $i > k$, the earlier neighborhood $N^-(v_i) = N_G(v_i) \cap \{v_1,\dots,v_{i-1}\}$ is a $k$-clique.
+
+\begin{theorem}[Proposed bound]\label{thm:ktree}
+For every integer $k \ge 3$, every $k$-tree $G$ is odd $\bigl(k + \lceil \log_2 k \rceil + 2\bigr)$-colorable.
+\end{theorem}
+
+\section{Attempt via deferred-coloring halving}
+
+Set $r = \lceil \log_2 k \rceil$ and $M = k + r + 2$. For all $k \ge 3$ we have $k - 1 < 2^r$ and $1 \le r \le k - 1$.
+
+\begin{observation}[Low-degree vertices]\label{obs:lowdeg}
+If $G$ is a $k$-tree and $\varphi$ is any proper coloring of $G$, then every vertex $v \in V(G)$ with $d_G(v) < 2k$ satisfies the odd condition.
+\end{observation}
+\begin{proof}
+Every vertex of a $k$-tree has a $k$-clique in its open neighborhood, so at least $k$ colors appear in $N_G(v)$. If every color appeared an even number of times, then $d_G(v) \ge 2k$, a contradiction.
+\end{proof}
+
+\paragraph{Gap in the attempted argument.}
+In Step~1, assigning color $c_i$ to $u_i$ toggles its multiplicity
+only at vertices adjacent to $u_i$. The argument does not establish
+$W_{i-1}\subseteq N_G(u_i)$. A tracked vertex of even multiplicity
+outside that neighborhood can remain even and be discarded.
+
+\begin{proof}[Attempted proof outline]
+We induct on $|V(G)|$. If $|V(G)| \le 2k$, then every vertex has degree $< 2k$, so any proper $(k+1)$-coloring of $G$ is an odd $M$-coloring by Observation~\ref{obs:lowdeg}.
+
+Now suppose $|V(G)| > 2k$ and fix an addition ordering $v_1,\dots,v_n$. For each $j \ge k+1$, let $B_j$ be the branch induced by $v_j$ together with all later vertices whose path in the elimination tree passes through $v_j$ (attaching above the $k$-clique $W_j = N^-(v_j)$). Choose the largest index $t$ such that $|V(B_t)| \ge k + r + 1$. Set $B = B_t$, $W = N^-(v_t)$, and $u_0 = v_t$; let $u_0, u_1, \dots, u_s$ be the vertices of $V(B) \setminus W$ in addition order, so $s \ge r$. By maximality of $t$, every $u_i$ ($i \in [s]$) satisfies $d_G(u_i) \le k + r - 1 \le 2k - 2 < 2k$, so $u_1,\dots,u_s$ automatically satisfy the odd condition in any proper coloring of $G$ by Observation~\ref{obs:lowdeg}.
+
+Let $G' = G - (V(B) \setminus W)$. By induction, $G'$ admits an odd $M$-coloring $\varphi$ with $\varphi(W) = [k]$. Let $C = \{k+1, \dots, k+r\}$ be a reserved set of $r$ colors disjoint from $[k]$, written $C = \{c_1, \dots, c_r\}$. Let $A_i = N^-(u_i) \cap W$ for $i \in [r]$; since $u_1$ is adjacent to $u_0$ and $|N^-(u_1)| = k$, we have $|A_1| \le k - 1 < 2^r$. Set $W_0 \subseteq W$ to be the set of vertices in $W$ that have at least one neighbor in $\{u_1,\dots,u_s\}$ and whose odd condition in $G'$ could be disturbed, or simply $W_0 = A_1$ when bounding the halving step: in fact, following Kashima--Ozeki's branch structure, every $w \in W$ with a neighbor in $V(B)\setminus W$ has its parity tracked through $r$ halving steps starting from $W_0 \subseteq W$ with $|W_0| \le k - 1 < 2^r$.
+
+\medskip\noindent\textbf{Step 1 (Deferred-coloring halving).}
+For $i = 1, \dots, r$, partition $W_{i-1}$ into $W_{i-1}^o$ (vertices where $c_i$ currently appears an odd number of times in their colored neighborhood) and $W_{i-1}^e = W_{i-1} \setminus W_{i-1}^o$:
+\begin{itemize}
+\item If $|W_{i-1}^e| \ge |W_{i-1}^o|$, color $u_i$ immediately with $c_i$ (adding $u_i$ to $U_{\mathrm{col}}$) and set $W_i = W_{i-1}^o$. Every $w \in W_{i-1}^e$ now sees $c_i$ an odd number of times.
+\item If $|W_{i-1}^o| > |W_{i-1}^e|$, \emph{defer} $u_i$ (adding $u_i$ to $U_{\mathrm{lat}}$, leaving it uncolored for now) and set $W_i = W_{i-1}^e$. Every $w \in W_{i-1}^o$ retains $c_i$ with odd multiplicity.
+\end{itemize}
+At each step $|W_i| \le \lfloor |W_{i-1}|/2 \rfloor$. Since $|W_0| \le k - 1 < 2^r$, after $r$ steps $W_r = \emptyset$. Every $w \in W_0$ now has a witness color $c_{i(w)} \in C$ appearing an odd number of times in its colored neighborhood, and no later step will use any color in $C$.
+
+\medskip\noindent\textbf{Step 2 (Coloring $u_0$).}
+Let $\overline{W} = W \setminus W_0$ and $\ell = |\overline{W}|$. Since $\varphi$ is injective on the clique $W$ and we avoid $\varphi(W) \cup C$ together with at most one bad color for each $w \in \overline{W}$ (to preserve its odd condition), the number of forbidden colors for $u_0$ is at most $(k + r - |\varphi(W) \cap C|) + \ell \le k + r < M$. Choosing an available color $\varphi(u_0) \notin C$, $u_0$ has $k$ distinct colors in $W$ and at most $r \le k - 1$ colored neighbors in $U_{\mathrm{col}}$, so at least $k - r \ge 1$ colors of $[k]$ appear once in $N(u_0)$.
+
+\medskip\noindent\textbf{Step 3 (Coloring $U_{\mathrm{lat}} \cup \{u_{r+1},\dots,u_s\}$).}
+Color the remaining vertices $u_i$ in addition order. Its earlier neighborhood $X_i = N^-(u_i)$ is a $k$-clique (already colored, so $\varphi$ is injective on $X_i$), and any later already-colored neighbors lie in $U_{\mathrm{col}}$ and therefore have colors in $C$. We forbid $\varphi(X_i) \cup C$ together with at most one bad color for $u_0$ (if $u_0 \in X_i$) and at most one bad color for each $w \in X_i \cap \overline{W}$ (whose colors lie in $C$ when $\varphi(\overline{W}) \subseteq C$, or contribute $|X_i \cap \overline{W}|$ overlap). The total number of forbidden colors is at most $(k + r - |X_i \cap \overline{W}|) + (1 + |X_i \cap \overline{W}|) = k + r + 1 < M$, so a valid color always exists. Because no color in $C$ is reused, every $w \in W_0$ keeps its odd witness $c_{i(w)} \in C$, and every $u_i$ ($i \ge 1$) satisfies the odd condition by Observation~\ref{obs:lowdeg}.
+\end{proof}
+
+\begin{remark}[Lean~4 verification]
+Lean~4.33.1 checks the neighborhood parity, halving, and color-count
+lemmas in the \texttt{OpenKTreeOddColoring} namespace. These lemmas
+supply parts of the proposed argument under their stated hypotheses.
+\end{remark}
+
+\end{document}

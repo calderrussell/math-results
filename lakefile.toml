@@ -1,6 +1,6 @@
 name = "OpenProblemResearch"
 version = "0.1.0"
-defaultTargets = ["TreeResults", "OpenGraphResults", "DiceResults", "PaleyCertificate", "PackingResults"]
+defaultTargets = ["TreeResults", "OpenGraphResults", "DiceResults", "PaleyCertificate", "PackingResults", "OpenProbResults"]
 
 [[require]]
 name = "mathlib"
@@ -15,7 +15,7 @@ roots = ["Conjecture361", "Conjecture361Core", "Conjecture365", "TreeCenter", "R
 [[lean_lib]]
 name = "OpenGraphResults"
 srcDir = "graph"
-roots = ["Open_ZeroForcingFixedPt"]
+roots = ["Open_ZeroForcingFixedPt", "Open_TxGraffiti3_Dirac", "Open_KTreeOddColoring"]
 
 [[lean_lib]]
 name = "DiceResults"
@@ -31,3 +31,8 @@ roots = ["PaleyDice"]
 name = "PackingResults"
 srcDir = "probability"
 roots = ["PetersenGadget", "PackingAssembly", "PetersenExpansion", "PackingMarks", "PackingPortGraph", "PackingOrientation", "PackingSimpleGraph"]
+
+[[lean_lib]]
+name = "OpenProbResults"
+srcDir = "probability"
+roots = ["Open_KontorovichLowther"]

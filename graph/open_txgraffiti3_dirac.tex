@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{TxGraffiti Conjecture 3 in the Dirac Regular Regime}
+\author{}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+TxGraffiti Conjecture 3 (Davila, Brimkov, and Pepper, \texttt{arXiv:2507.17780}) asks whether every finite $r$-regular simple graph $G$ ($r \ge 1$) satisfies $i(G) \le \mu^*(G)$, where $i(G)$ is the independent domination number and $\mu^*(G)$ is the minimum size of a maximal matching (saturation / edge domination number). We prove the full Dirac regular regime $2r \ge n$: every finite $r$-regular simple graph $G$ of order $n$ with $2r \ge n$ and $r \ge 1$ satisfies $i(G) \le \mu^*(G)$. Moreover, if $G \not\cong K_{n/2,n/2}$, then the stronger bound $2i(G) + \alpha(G) \le n$ holds. The proof rests on a sharp clique--degree dichotomy for regular graphs: every finite $d$-regular graph $H$ with $\omega(H) \le d$ contains a maximal clique $C$ with $2|C| + \omega(H) \le 2d + 2$. All main theorems are machine-checked in Lean~4 (\texttt{graph/Open\_TxGraffiti3\_Dirac.lean}).
+\end{abstract}
+
+\paragraph{Status of the general conjecture.}
+The 50-vertex cubic \href{https://arxiv.org/abs/2609.10783}{counterexample analyzed by Afrasyab}
+has $i(G)\ge \gamma(G)=16>15=\mu^*(G)$. This counterexample lies outside the
+dense regular range studied here.
+
+\section{Main results}
+
+Let $G$ be a finite simple graph on $n = |V(G)| \ge 1$ vertices. Denote by $\alpha(G)$ its independence number, $i(G)$ its independent domination number (minimum cardinality of a maximal independent set), $\omega(G)$ its clique number, and $\mu^*(G)$ its saturation number (minimum cardinality of a maximal matching).
+
+\begin{theorem}[Sharp Clique--Degree Inequality]\label{thm:clique-degree}
+Let $H$ be a nonempty finite $d$-regular simple graph with $\omega(H) \le d$. There is a maximal clique $C$ satisfying
+\[
+2|C| + \omega(H) \le 2d + 2.
+\]
+Equality is attained for every $m \ge 1$ by the blow-up $H = C_5[K_m]$, which has $d = 3m - 1$, $\omega(H) = 2m$, and every maximal clique of size $2m$.
+\end{theorem}
+
+\begin{theorem}[TxGraffiti Conjecture 3 for Dirac Regular Graphs]\label{thm:dirac}
+Let $G$ be a finite $r$-regular simple graph of order $n$ with $2r \ge n$ and $r \ge 1$.
+\begin{enumerate}
+\item If $G \not\cong K_{n/2,n/2}$, then $2i(G) + \alpha(G) \le n$.
+\item In all cases, $i(G) \le \mu^*(G)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proofs}
+
+\begin{lemma}\label{lem:indep-half}
+In any finite $r$-regular simple graph $G$ of order $n$ with $r \ge 1$, every independent set $I$ satisfies $2|I| \le n$.
+\end{lemma}
+\begin{proof}
+Counting edges between $I$ and $V(G)\setminus I$ gives $r|I| \le r(n - |I|)$; dividing by $r \ge 1$ yields $2|I| \le n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clique-degree}]
+Let $A$ be a maximum clique of $H$, so $|A| = \omega := \omega(H) \le d$. Every $a \in A$ has exactly $d + 1 - \omega$ neighbors outside $A$. Let $B = N_H(A) \setminus A$, and for $w \in B$ set $k(w) = |N_H(w) \cap A|$.
+
+\medskip\noindent\textbf{Case 1:} Some $w \in B$ satisfies $2k(w) \le \omega$. Choose $a \in N_H(w) \cap A$ and extend $\{a,w\}$ to a maximal clique $C$ of $H$. Then $C \cap A \subseteq N_H(w) \cap A$ has size at most $k(w)$, and $C \setminus A \subseteq N_H(a) \setminus A$ has size at most $d + 1 - \omega$. Hence
+\[
+2|C| + \omega \le 2k(w) + 2(d + 1 - \omega) + \omega \le 2d + 2.
+\]
+
+\medskip\noindent\textbf{Case 2:} Every $w \in B$ satisfies $2k(w) \ge \omega + 1$.
+\begin{itemize}
+\item \textbf{Subcase 2a:} Some $w \in B$ has a neighbor $x \notin A \cup B$. Extend $\{w,x\}$ to a maximal clique $C$. Because $x$ has no neighbor in $A$, $C$ is disjoint from $N_H(w) \cap A$, while both sets lie inside $N_H[w]$ of size $d + 1$. Thus $|C| + k(w) \le d + 1$, giving $2|C| + \omega \le 2d + 1$.
+\item \textbf{Subcase 2b:} $U = A \cup B$ has no edges to $V(H) \setminus U$. Double-counting edges between $A$ and $B$ gives
+\[
+(\omega + 1)|B| \le \sum_{w \in B} 2k(w) = 2\omega(d + 1 - \omega) < 2(\omega + 1)(d + 1 - \omega),
+\]
+so $|B| \le 2(d + 1 - \omega)$ and $|U| = \omega + |B| \le 2d + 2 - \omega$. Since $H[U]$ is $d$-regular and $\omega(H) \le d$, $U$ cannot be a $K_{d+1}$, so $|U| \ge d + 2$. Therefore $\overline{H[U]}$ is $r_0$-regular with $r_0 = |U| - 1 - d \ge 1$. Any maximal independent set $C$ of $\overline{H[U]}$ is a nonempty maximal clique of $H[U]$, hence of $H$ (since $U$ is closed under $H$-adjacency), and Lemma~\ref{lem:indep-half} gives $2|C| \le |U| \le 2d + 2 - \omega$.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dirac}]
+Let $H = \overline{G}$, which is $d$-regular with $d = n - 1 - r$. The Dirac hypothesis $2r \ge n$ is equivalent to $2d + 2 \le n$.
+
+\medskip\noindent\textbf{Part 1.} Suppose $G \not\cong K_{n/2,n/2}$. If $\omega(H) \le d$, Theorem~\ref{thm:clique-degree} yields a maximal clique $C$ of $H$ (equivalently a maximal independent set of $G$) with $2i(G) + \alpha(G) \le 2|C| + \omega(H) \le 2d + 2 \le n$. Otherwise $\omega(H) = d + 1$, so $H$ has a $K_{d+1}$ component $K$. Then $U = V(G) \setminus K$ is closed under $H$-adjacency with $|U| = n - (d + 1) \ge d + 1$. Equality $|U| = d + 1$ would force $H[U] \cong K_{d+1}$ and hence $G \cong K_{d+1,d+1} = K_{n/2,n/2}$, excluded. Thus $|U| \ge d + 2$, so $\overline{H[U]}$ is regular of degree $|U| - 1 - d \ge 1$. Any maximal independent set $C$ of $\overline{H[U]}$ is a maximal clique of $H$ (maximal independent set of $G$) with $2|C| \le |U| = n - \omega(H) = n - \alpha(G)$, giving $2i(G) + \alpha(G) \le n$.
+
+\medskip\noindent\textbf{Part 2.} For any maximal matching $M$ of size $\mu^*(G)$, the $n - 2\mu^*(G)$ unmatched vertices form an independent set, so $n \le 2\mu^*(G) + \alpha(G)$. If $G \not\cong K_{n/2,n/2}$, Part~1 yields $2i(G) + \alpha(G) \le n \le 2\mu^*(G) + \alpha(G)$ and hence $i(G) \le \mu^*(G)$. If $G \cong K_{m,m}$, then each bipartition class is a maximal independent set of size $m$ and every maximal matching is perfect of size $m$, so $i(G) \le m = \mu^*(G)$.
+\end{proof}
+
+\begin{remark}[Lean~4 verification]
+Lean~4.33.1 checks both theorems in the \texttt{TxGraffiti3Dirac}
+namespace. The declarations use only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{remark}
+
+\end{document}
